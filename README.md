@@ -1,7 +1,6 @@
 # Machine Learning Wiki — UHH Machine Learning Module
 
-An LLM-generated wiki covering the **Machine Learning** module at UHH. 
-(Machine Learning an der TUHH)
+An LLM-generated wiki covering the **Machine Learning** module at UHH.
 
 Feel free to view it with [Obsidian](https://obsidian.md/).
 
