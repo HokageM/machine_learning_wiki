@@ -7,4 +7,4 @@ Feel free to view it with [Obsidian](https://obsidian.md/).
 
 ## Generation
 
-This wiki was generated from my course materials and files related to the Machine Learning module at TUHH.
+This wiki was generated from my course summary files related to the Machine Learning module at TUHH.
