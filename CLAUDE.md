@@ -39,12 +39,10 @@ Never modify anything under `raw/`. This is the source of truth.
 - `wiki/sources/`  — one summary page per ingested raw source.
 - `wiki/exam/`     — exam-prep artifacts: `cheatsheet.md`, `formula-sheet.md`,
   `likely-questions.md`, per-topic Q&A, past-exam walkthroughs.
+- `wiki/index.md`  — content catalog of the whole wiki (see §6).
+- `wiki/log.md`    — chronological append-only activity log (see §6).
 
 **The schema — this file (`CLAUDE.md`).**
-
-**Navigation files at repo root:**
-- `index.md` — content catalog of the whole wiki (see §6).
-- `log.md`   — chronological append-only activity log (see §6).
 
 ## 3. Page conventions
 
@@ -114,19 +112,19 @@ Steps:
    exercise as a **worked example** under the relevant topic page's
    "Worked examples" section (state the problem, show the step-by-step method,
    cite the exercise). Also cross-link it into the matching `wiki/exam/` Q&A page.
-6. Update `index.md` (add/adjust entries).
-7. Append one entry to `log.md` (format in §6).
+6. Update `wiki/index.md` (add/adjust entries).
+7. Append one entry to `wiki/log.md` (format in §6).
 A single ingest may touch 10–15 pages. That is expected and good.
 
 ## 5. Operation: QUERY & LINT
 
 **QUERY.** When the user asks a question:
-1. Read `index.md` first to locate relevant pages, then drill in.
+1. Read `wiki/index.md` first to locate relevant pages, then drill in.
 2. Synthesize an answer **with citations** to source pages.
 3. **Offer to file good answers back into the wiki** — a comparison, a derived
    Q&A, a worked exercise, a summary — as a new/updated page (usually under
    `wiki/exam/` or `wiki/concepts/`). Explorations should compound, not vanish
-   into chat. Log filed answers in `log.md`.
+   into chat. Log filed answers in `wiki/log.md`.
 4. Exam-style answer formats to offer: comparison tables, formula sheets, a
    Marp slide deck, worked step-by-step solutions, flashcard-style Q&A.
 
@@ -138,14 +136,14 @@ A single ingest may touch 10–15 pages. That is expected and good.
 - Gaps fillable by a web search or by asking the user for a missing source.
 Propose concrete fixes and new questions to investigate; apply fixes on request.
 
-## 6. index.md and log.md
+## 6. wiki/index.md and wiki/log.md
 
-**index.md** — content catalog, updated on every ingest. Organized by section
+**wiki/index.md** — content catalog, updated on every ingest. Organized by section
 (Topics, Concepts, Sources, Exam). Each entry: `[[slug]]` + one-line summary
 (+ optional `exam_relevance`). Read it first when answering queries.
 
-**log.md** — append-only, chronological. Each entry starts with a consistent
-prefix so it is greppable (`grep "^## \[" log.md | tail -5`):
+**wiki/log.md** — append-only, chronological. Each entry starts with a consistent
+prefix so it is greppable (`grep "^## \[" wiki/log.md | tail -5`):
 ```
 ## [YYYY-MM-DD] <ingest|query|lint> | <short title>
 - pages touched: [[a]], [[b]], ...
